@@ -72,7 +72,7 @@ export default function ThresholdSheet({ open, onOpenChange, tour, teamMap, outc
   };
 
   const apply = (mode, value) => {
-    setOutcome(res.fixture_id, { result: "win", winner: me, mode, par, margin: mode === "defend" ? value : 20, chase_overs: mode === "chase" ? value : "45.0" });
+    setOutcome(res.fixture_id, { result: "win", winner: me, mode, par: res.par, margin: mode === "defend" ? value : 20, chase_overs: mode === "chase" ? value : "45.0" });
     toast.success("Applied to the what-if fixture");
   };
 
@@ -89,7 +89,7 @@ export default function ThresholdSheet({ open, onOpenChange, tour, teamMap, outc
           <label className="eyebrow block pt-1">Rival to overtake</label>
           <TeamSelect value={rival} onChange={(v) => { setRival(v); setRes(null); }} teams={teams} exclude={me} testId="select-threshold-target-rival" />
           <label className="eyebrow block pt-1">Assumed first-innings score</label>
-          <Input type="number" value={par} min={1} max={600} onChange={(e) => setPar(Math.max(1, Math.min(600, +e.target.value || 1)))}
+          <Input type="number" value={par} min={1} max={600} onChange={(e) => { setPar(Math.max(1, Math.min(600, +e.target.value || 1))); setRes(null); }}
             className="bg-slate-950 border-slate-700 num" data-testid="input-threshold-par" />
           {me && !myFixtures.length && <p className="text-xs text-amber-400">This team has no upcoming fixture.</p>}
           <Button className="w-full mt-2" onClick={run} disabled={busy} data-testid="btn-run-threshold">

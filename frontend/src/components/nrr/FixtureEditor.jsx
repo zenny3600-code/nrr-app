@@ -38,9 +38,9 @@ function FixtureRow({ f, i, d, upd, del }) {
   return (
     <div className="panel p-3 space-y-2.5" data-testid={`editor-fixture-row-${i}`}>
       <div className="flex flex-wrap items-center gap-2">
-        <Pick value={f.team_a} onChange={(v) => upd({ team_a: v, result: f.result && { ...f.result, batting_first: v } })} items={teams} testId={`editor-fixture-a-${i}`} />
+        <Pick value={f.team_a} onChange={(v) => upd({ team_a: v, result: f.result && { ...f.result, batting_first: f.result.batting_first === f.team_a ? v : f.result.batting_first } })} items={teams} testId={`editor-fixture-a-${i}`} />
         <span className="text-xs text-slate-500">vs</span>
-        <Pick value={f.team_b} onChange={(v) => upd({ team_b: v, result: f.result && { ...f.result, batting_first: f.team_a } })} items={teams} testId={`editor-fixture-b-${i}`} />
+        <Pick value={f.team_b} onChange={(v) => upd({ team_b: v, result: f.result && { ...f.result, batting_first: f.result.batting_first === f.team_b ? v : f.result.batting_first } })} items={teams} testId={`editor-fixture-b-${i}`} />
         <Pick value={f.status} onChange={setStatus} w="w-32" testId={`editor-fixture-status-${i}`}
           items={[["upcoming", "Upcoming"], ["completed", "Completed"], ["no_result", "No result"]]} />
         <Input className={`${inp} w-28`} placeholder="Venue" value={f.venue || ""} onChange={(e) => upd({ venue: e.target.value })} />

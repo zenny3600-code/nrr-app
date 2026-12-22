@@ -36,10 +36,12 @@ export default function Dashboard() {
 
   useEffect(() => {
     if (!tid) return;
+    let stale = false;
     setOutcomes({}); setActiveName("Actual results"); setSim(null);
     Promise.all([api("get", `/tournaments/${tid}`), api("get", `/tournaments/${tid}/scenarios`)])
-      .then(([t, s]) => { setTour(t); setScenarios(s); })
-      .catch((e) => toast.error(errMsg(e)));
+      .then(([t, s]) => { if (!stale) { setTour(t); setScenarios(s); } })
+      .catch((e) => !stale && toast.error(errMsg(e)));
+    return () => { stale = true; };
   }, [tid, api]);
 
   useEffect(() => {
