@@ -1,0 +1,1 @@
+See Emergent-managed Clerk testing instructions. Test user: jane+clerk_test@example.com. Create session JWT with Clerk backend API using CLERK_SECRET_KEY from backend env (script at /tmp/tok.py prints a token). For UI, use sign_in_tokens ticket flow at /sign-in, then go to /.

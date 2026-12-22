@@ -1,0 +1,219 @@
+{
+  "app_identity": {
+    "name": "NRR Lab",
+    "tagline": "The High-Precision 'What-If' Cricket Tournament Qualification & Net Run Rate Engine",
+    "persona": "Anti-AI Sports Quant: Precision broadcast-grade sports analytics desk inspired by CricViz, F1 pit-wall telemetries, and Swiss terminal aesthetics.",
+    "theme": "Dark Slate Technical Broadcast (Slate-950 base, Emerald #10B981 positive deltas, Rose #F43F5E negative deltas, Amber #F59E0B contention, Cyan #06B6D4 interactive trigger)",
+    "format_rules": {
+      "tournament_format": "ODI (50 Overs Quota)",
+      "qualification_spots": 2,
+      "total_teams": 6,
+      "nrr_rule": "Runs Scored / Overs Faced - Runs Conceded / Overs Bowled. All-out innings strictly counted as 50.0 overs quota. Fractional overs converted via balls/6."
+    }
+  },
+  "typography": {
+    "font_family_headings": "'Chivo', 'Outfit', 'Cabinet Grotesk', -apple-system, sans-serif",
+    "font_family_body": "'Inter', 'DM Sans', -apple-system, sans-serif",
+    "font_family_numbers": "'JetBrains Mono', 'Fira Code', ui-monospace, monospace",
+    "hierarchy": {
+      "h1_hero": "text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight",
+      "h2_section": "text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight",
+      "h3_card_title": "text-lg sm:text-xl font-bold tracking-normal",
+      "tabular_metric_hero": "font-mono font-bold text-2xl sm:text-3xl tracking-tight text-slate-100",
+      "tabular_cell": "font-mono text-xs sm:text-sm font-medium tracking-tight",
+      "badge_label": "text-[10px] sm:text-xs font-semibold uppercase tracking-wider",
+      "caption": "text-xs text-slate-400"
+    }
+  },
+  "colors": {
+    "background": "hsl(222, 47%, 7%)",
+    "surface_card": "hsl(217, 33%, 12%)",
+    "surface_card_hover": "hsl(217, 33%, 15%)",
+    "surface_muted": "hsl(215, 28%, 17%)",
+    "border_subtle": "rgba(255, 255, 255, 0.08)",
+    "border_active": "rgba(6, 182, 212, 0.4)",
+    "primary": {
+      "brand": "#06B6D4",
+      "brand_hover": "#0891B2",
+      "brand_foreground": "#082F49"
+    },
+    "nrr_status": {
+      "positive_badge_bg": "rgba(16, 185, 129, 0.15)",
+      "positive_badge_border": "rgba(16, 185, 129, 0.4)",
+      "positive_text": "#34D399",
+      "negative_badge_bg": "rgba(244, 63, 94, 0.15)",
+      "negative_badge_border": "rgba(244, 63, 94, 0.4)",
+      "negative_text": "#FB7185",
+      "neutral_badge_bg": "rgba(148, 163, 184, 0.1)",
+      "neutral_badge_border": "rgba(148, 163, 184, 0.25)",
+      "neutral_text": "#94A3B8"
+    },
+    "qualification_pills": {
+      "qualified_bg": "rgba(16, 185, 129, 0.2)",
+      "qualified_text": "#10B981",
+      "qualified_border": "rgba(16, 185, 129, 0.5)",
+      "contention_bg": "rgba(245, 158, 11, 0.18)",
+      "contention_text": "#FBBF24",
+      "contention_border": "rgba(245, 158, 11, 0.4)",
+      "eliminated_bg": "rgba(239, 68, 68, 0.12)",
+      "eliminated_text": "#F87171",
+      "eliminated_border": "rgba(239, 68, 68, 0.3)"
+    }
+  },
+  "layout_and_grid_structure": {
+    "header_spec": "Sticky top-0 z-50 h-16 border-b border-slate-800 bg-slate-950/85 backdrop-blur-xl px-4 sm:px-8 flex items-center justify-between",
+    "dashboard_grid": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6",
+    "primary_bento_split": "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start",
+    "points_table_column": "lg:col-span-7 xl:col-span-8 space-y-6",
+    "what_if_column": "lg:col-span-5 xl:col-span-4 space-y-6",
+    "table_container": "rounded-xl border border-slate-800 bg-slate-900/90 shadow-2xl overflow-hidden backdrop-blur-sm",
+    "mobile_rules": "On mobile devices (under 768px), table scrolls horizontally with sticky team name column. What-If cards collapse into clean accordion segments."
+  },
+  "component_hierarchy": [
+    {
+      "component": "TopNavigationBar",
+      "path": "/app/frontend/src/components/navigation/TopNavigationBar.js",
+      "description": "Branded broadcast navigation with tournament selector, Quick Reset button, Save Scenario button, Threshold Finder trigger, and Auth Profile/Login trigger."
+    },
+    {
+      "component": "TournamentStatsBanner",
+      "path": "/app/frontend/src/components/dashboard/TournamentStatsBanner.js",
+      "description": "High-impact analytical strip showing Total Fixtures, Completed, Remaining, Simulated Deltas Active count, and Current Top 2 Cutoff points & NRR threshold."
+    },
+    {
+      "component": "LivePointsTable",
+      "path": "/app/frontend/src/components/points-table/LivePointsTable.js",
+      "description": "Interactive standings table with Rank, Team flag & name, Matches Played, Won, Lost, No Result, Net Points, Raw NRR, NRR Delta Badge (vs actuals), and Qualification Status Pill with Top 2 qualification boundary visual demarcation line."
+    },
+    {
+      "component": "WhatIfFixturesList",
+      "path": "/app/frontend/src/components/simulator/WhatIfFixturesList.js",
+      "description": "Cards for each remaining fixture featuring 3-way outcome toggles (Team A Win / No Result / Team B Win / Reset), Batting First selector, and high-precision margin sliders (Win by Runs 1-150 or Chase completed in Overs 15.0 - 49.5)."
+    },
+    {
+      "component": "ThresholdFinderDrawer",
+      "path": "/app/frontend/src/components/simulator/ThresholdFinderDrawer.js",
+      "description": "Slide-over drawer or sheet. User chooses 'My Team' and 'Rival Target Team'. System calculates the exact victory margin needed (Run margin batting 1st or Chase overs limit batting 2nd) to surpass the rival on NRR."
+    },
+    {
+      "component": "ScenarioManagerSidebar",
+      "path": "/app/frontend/src/components/scenarios/ScenarioManagerSidebar.js",
+      "description": "Side sheet or tabbed modal to view pre-built scenarios ('Favorite Sweep', 'Chaos Upset', 'Rain Out'), save current sandbox with a custom label, load previous snapshots, and export standings report."
+    },
+    {
+      "component": "NrrExplainerModal",
+      "path": "/app/frontend/src/components/modals/NrrExplainerModal.js",
+      "description": "Mathematical deep dive modal breaking down NRR formula, step-by-step math for an actual match, the ICC All-Out 50.0 overs rule, and tiebreaker hierarchy."
+    },
+    {
+      "component": "TournamentEditorModal",
+      "path": "/app/frontend/src/components/admin/TournamentEditorModal.js",
+      "description": "Allows editing team names, codes, colors, adding or modifying completed fixture scores (runs, overs, wickets), or resetting to the official pre-seeded 6-team group."
+    }
+  ],
+  "visual_enhancers": {
+    "grain_overlay": "Subtle SVG noise texture overlay with opacity 0.025 on app container to eliminate digital flatness.",
+    "tabular_numbers": "Always enforce CSS class `tabular-nums font-mono` on all scores, overs, run rates, deltas, and points.",
+    "qualification_glow": "Green emerald border-l-4 and soft ambient glow on rows currently occupying rank 1 and 2 (Top 2 Qualification zone).",
+    "delta_animations": "Smooth CSS transition on NRR values with brief pulse when what-if slider or winner toggle changes."
+  },
+  "seed_dataset": {
+    "tournament_name": "Champions Group Stage 2026",
+    "teams": [
+      { "id": "IND", "name": "India", "code": "IND", "color": "#1E40AF" },
+      { "id": "AUS", "name": "Australia", "code": "AUS", "color": "#CA8A04" },
+      { "id": "ENG", "name": "England", "code": "ENG", "color": "#DC2626" },
+      { "id": "SA", "name": "South Africa", "code": "SA", "color": "#15803D" },
+      { "id": "NZ", "name": "New Zealand", "code": "NZ", "color": "#0F172A" },
+      { "id": "PAK", "name": "Pakistan", "code": "PAK", "color": "#047857" }
+    ],
+    "match_rules": {
+      "overs_per_innings": 50,
+      "win_points": 2,
+      "no_result_points": 1,
+      "loss_points": 0,
+      "tiebreakers": ["Points", "Wins", "NRR", "HeadToHead"]
+    }
+  },
+  "image_urls": [
+    {
+      "category": "hero_background",
+      "description": "Atmospheric cricket stadium under floodlights for banner & modal backgrounds",
+      "url": "https://images.unsplash.com/photo-1594470117722-de4b9a02ebed?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzZ8MHwxfHNlYXJjaHwxfHxjcmlja2V0JTIwc3RhZGl1bSUyMGZsb29kbGlnaHRzfGVufDB8fHx8MTc5NzkzNjIyOHww&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      "category": "night_floodlight_texture",
+      "description": "Sleek night stadium floodlights for header accents and modal headers",
+      "url": "https://images.unsplash.com/photo-1728659964407-ed9a942ec2de?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzZ8MHwxfHNlYXJjaHw0fHxjcmlja2V0JTIwc3RhZGl1bSUyMGZsb29kbGlnaHRzfGVufDB8fHx8MTc5NzkzNjIyOHww&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      "category": "cricket_turf_accent",
+      "description": "Close up red cricket ball on natural turf for explainer graphic cards",
+      "url": "https://images.unsplash.com/photo-1531415074968-036ba1b575da?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwxfHxjcmlja2V0JTIwYmFsbCUyMHR1cmZ8ZW58MHx8fHwxNzk3OTM2MjMyfDA&ixlib=rb-4.1.0&q=85"
+    }
+  ],
+  "test_id_conventions": {
+    "navigation": {
+      "app_logo": "app-logo-brand",
+      "reset_all_button": "btn-reset-all-simulations",
+      "threshold_finder_trigger": "btn-open-threshold-finder",
+      "scenarios_trigger": "btn-open-scenarios-sheet",
+      "explainer_modal_trigger": "btn-open-nrr-explainer",
+      "tournament_editor_trigger": "btn-open-tournament-editor",
+      "export_btn": "btn-export-standings",
+      "auth_login_button": "btn-auth-login"
+    },
+    "points_table": {
+      "table_container": "points-table-container",
+      "row_team_prefix": "table-row-team-",
+      "cell_rank": "cell-rank-",
+      "cell_team_name": "cell-team-name-",
+      "cell_points": "cell-points-",
+      "cell_nrr": "cell-nrr-",
+      "cell_nrr_delta": "cell-nrr-delta-",
+      "cell_qualification_status": "cell-status-pill-"
+    },
+    "what_if_controls": {
+      "fixture_card_prefix": "fixture-card-",
+      "btn_team_a_win": "btn-winner-team-a-",
+      "btn_team_b_win": "btn-winner-team-b-",
+      "btn_no_result": "btn-no-result-",
+      "btn_reset_fixture": "btn-reset-fixture-",
+      "select_batting_first": "select-batting-first-",
+      "slider_runs_margin": "slider-runs-margin-",
+      "slider_chase_overs": "slider-chase-overs-",
+      "input_custom_runs": "input-custom-runs-",
+      "input_custom_overs": "input-custom-overs-"
+    },
+    "threshold_finder": {
+      "drawer_container": "threshold-finder-drawer",
+      "select_my_team": "select-threshold-my-team",
+      "select_target_rival": "select-threshold-target-rival",
+      "result_container": "threshold-calculation-result",
+      "btn_apply_threshold_scenario": "btn-apply-threshold-scenario"
+    },
+    "scenarios": {
+      "input_scenario_name": "input-scenario-name",
+      "btn_save_scenario": "btn-save-scenario",
+      "saved_scenario_item_prefix": "scenario-item-",
+      "btn_load_scenario_prefix": "btn-load-scenario-",
+      "btn_delete_scenario_prefix": "btn-delete-scenario-"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Always use React .js (not .tsx) files with Tailwind CSS classes and shadcn/ui components located in /app/frontend/src/components/ui/.",
+    "Implement the exact ICC NRR calculation: overs are converted to decimal balls (e.g. 48.2 overs = 48 + 2/6 = 48.33333). When a team is all out, their overs faced MUST be counted as the maximum quota (50.0 for ODI), even if dismissed in 22.4 overs.",
+    "Ensure every single interactive button, input, slider, select, and key table cell has the specified data-testid attribute for automated verification.",
+    "Provide instant feedback: when any What-If winner button or slider moves, recalculate the table synchronously, update rank shifts (▲ / ▼ / -), display green (+0.xxx) or red (-0.xxx) NRR deltas, and recalculate qualification status (Qualified / In Contention / Eliminated).",
+    "Never use fully transparent backgrounds for dropdowns, popovers, drawers, sheets, or headers. Use dark slate solid surfaces with subtle borders (e.g., bg-slate-900 border-slate-800).",
+    "Pre-seed with realistic Champions Trophy / World Cup 6-team ODI data (approx 8-10 completed matches and 5-7 remaining fixtures) so the user immediately has an engaging sandbox on page load."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "Avoid generic AI slop: use high-contrast dark slate sports aesthetics with JetBrains Mono tabular numerals for all metrics.",
+    "Do not center-align the root application container. Maintain natural left-aligned reading rhythm for data grids and cards.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur) on top nav and floating banners.",
+    "All interactive elements must feature distinct hover and active states (never transition: all; always specify transition properties).",
+    "Use Sonner for toast notifications on save, export, reset, and threshold calculation events.",
+    "Ensure responsive layout with high-density grid for desktop and touch-friendly sliders for mobile."
+  ]
+}
